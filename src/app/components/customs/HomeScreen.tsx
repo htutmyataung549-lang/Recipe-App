@@ -7,15 +7,8 @@ import { FlatList, Text, TouchableOpacity, View } from "react-native";
 import { Heading } from "@/components/ui/heading";
 import RecipeCard from "./RecipeCard";
 import { Ionicons } from "@expo/vector-icons";
+import { CATEGORIES_LIST } from "@/types/category";
 
-const CATEGORIES_LIST = [
-  { id: "1", name: "Seafood", icon: "🐟" },
-  { id: "2", name: "Beef", icon: "🥩" },
-  { id: "3", name: "Chicken", icon: "🍗" },
-  { id: "4", name: "Dessert", icon: "🍰" },
-  { id: "5", name: "Vegetarian", icon: "🥗" },
-  { id: "6", name: "Pasta", icon: "🍝" }
-];
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -77,6 +70,7 @@ export default function HomeScreen() {
     return (
       <View className="flex-1 bg-slate-50 p-4">
         <Heading
+        key="loading-heading"
           size="2xl"
           className="text-slate-800 mb-4 font-extrabold animate-pulse"
         >
