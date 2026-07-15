@@ -16,7 +16,8 @@ export interface RecipeDetail extends Record<string, string | undefined> {
   strInstructions: string;
   strCategory?: string;
   strArea?: string;
-  [key: string]: string | undefined; 
+  [key: `strIngredient${number}`]: string | undefined;
+  [key: `strMeasure${number}`]: string | undefined;
 }
 
 export interface MealDBDetailResponse {

@@ -9,7 +9,6 @@ import RecipeCard from "./RecipeCard";
 import { Ionicons } from "@expo/vector-icons";
 import { CATEGORIES_LIST } from "@/types/category";
 
-
 export default function HomeScreen() {
   const router = useRouter();
 
@@ -20,10 +19,10 @@ export default function HomeScreen() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("Seafood");
 
-  const fetchReceipes = async (categoryName : string) => {
+  const fetchReceipes = async (categoryName: string) => {
     setLoading(true);
     setError(null);
-    setSearchQuery("")
+    setSearchQuery("");
     try {
       const response = await fetch(
         `https://www.themealdb.com/api/json/v1/1/filter.php?c=${categoryName}`
@@ -51,7 +50,7 @@ export default function HomeScreen() {
 
   const handleCategoryPress = (categoryName: string) => {
     setSelectedCategory(categoryName);
-    fetchReceipes(categoryName); 
+    fetchReceipes(categoryName);
   };
 
   const handleSearch = (text: string) => {
@@ -70,7 +69,7 @@ export default function HomeScreen() {
     return (
       <View className="flex-1 bg-slate-50 p-4">
         <Heading
-        key="loading-heading"
+          key="loading-heading"
           size="2xl"
           className="text-slate-800 mb-4 font-extrabold animate-pulse"
         >
@@ -144,13 +143,17 @@ export default function HomeScreen() {
               <TouchableOpacity
                 onPress={() => handleCategoryPress(item.name)}
                 className={`flex-row items-center px-4 py-2 mr-3 rounded-full border ${
-                  isSelected 
-                    ? "bg-slate-800 border-slate-800" 
+                  isSelected
+                    ? "bg-slate-800 border-slate-800"
                     : "bg-white border-slate-200"
                 }`}
               >
                 <Text className="mr-1 text-base">{item.icon}</Text>
-                <Text className={`font-semibold ${isSelected ? "text-white" : "text-slate-600"}`}>
+                <Text
+                  className={`font-semibold ${
+                    isSelected ? "text-white" : "text-slate-600"
+                  }`}
+                >
                   {item.name}
                 </Text>
               </TouchableOpacity>
