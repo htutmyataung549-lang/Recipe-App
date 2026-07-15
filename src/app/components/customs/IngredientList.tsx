@@ -18,7 +18,7 @@ export default function IngredientList({ receipe }: IngredientList) {
   return (
     <View>
         {list.map((item,index) => (
-            <Text key={index} className="text-slate-600 my-1 text-base"> {item} </Text>
+            <Text key={index}className="text-slate-600 dark:text-slate-300 my-1 text-base"> {item} </Text>
         ))}
     </View>
   )

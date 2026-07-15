@@ -1,24 +1,37 @@
+
 import { Tabs } from "expo-router";
 import { Icon } from "@/components/ui/icon";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useAppTheme } from "../_layout";
+
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
+  const { mode } = useAppTheme(); 
+  const isDarkMode = mode === "dark";
+
   return (
     <Tabs
       screenOptions={{
         headerShown: true,
-        tabBarActiveTintColor: "#0f172a", //clicking color
-        tabBarInactiveTintColor: "#64748b", //before click color
+        headerStyle: {
+          backgroundColor: isDarkMode ? "#0f172a" : "#ffffff", // slate-900 : white
+        },
+        headerTintColor: isDarkMode ? "#ffffff" : "#0f172a",
+
+        tabBarActiveTintColor: isDarkMode ? "#38bdf8" : "#0f172a", // sky-400  : slate-900
+        tabBarInactiveTintColor: isDarkMode ? "#94a3b8" : "#64748b", // slate-400 : slate-500
+        
         tabBarStyle: {
-          backgroundColor: "#ffffff",
+          backgroundColor: isDarkMode ? "#0f172a" : "#ffffff", // slate-900 : white
+          borderTopColor: isDarkMode ? "#1e293b" : "#e2e8f0",  // border အရောင်ကိုပါ မှောင်ပေးခြင်း
           height: 60 + (insets.bottom ? insets.bottom - 10 : 10),
           paddingBottom: insets.bottom ? insets.bottom : 10,
           paddingTop: 8,
         },
       }}
     >
-      {/* ၁။ Home Tab */}
+      {/*  Home Tab */}
       <Tabs.Screen
         name="index"
         options={{
@@ -29,7 +42,7 @@ export default function TabsLayout() {
         }}
       />
 
-      {/* ၂။ About Tab */}
+      {/* About Tab */}
       <Tabs.Screen
         name="about"
         options={{
@@ -40,7 +53,7 @@ export default function TabsLayout() {
         }}
       />
 
-      {/* ၃။ Setting Tab */}
+      {/*  Setting Tab */}
       <Tabs.Screen
         name="settings"
         options={{
